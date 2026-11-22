@@ -54,9 +54,18 @@
                 </tr>
             </thead>
             <tbody id="recent-scans-body"></tbody>
-             </table>
-            </div>
-            </div>
+            </table>
+        </div>
+            <div class = "card" style = "margin-top: 24px;">
+                <h2>Start New Scan </h2>
+                    <form id = "new-scan-form"> <label style="display: block; margin-bottom: 6px; color: #74a3b8; font-size: 0.85rem;"></label> <input type = "url" id = "target-url" placeholder = "http://127.0.0.1:8000" required style = "width: 100%; padding: 8px; background: #0d1117; border: 1px solid #30363d; color: #fff; border-radius: 4px; box-sizing: border-box; margin-bottom: 12px;"> <div style= "display: flex; gap: 16px; margin-bottom: 16px;">
+                    <input type = "number" id = "max-pages" value="10" min = "1" max = "50" > 
+                <input type = "number" id = "max-depth" value = "2" min = "1" max = "5" >  </div>
+            <button type = "submit" id = "start-scan-btn" style = "background: #ef4444; color: #fff; border: 0; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer;">Launch Scan</button></form>
+            <p id = "scan-status" style = "margin-top: 12px; font-size: 0.9rem"></p>
+                </div>
+                </div>
+            
     
     <script src = "{{url_for('static', filename='js/app.js')}}"></script>
     </body>

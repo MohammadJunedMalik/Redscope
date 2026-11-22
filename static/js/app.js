@@ -42,6 +42,40 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
     loadOverview();
+    const scanForm = document.getElementById('new-scan-form');
+    scanForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = scanForm.querySelector("button[type='submit']");
+        const status = document.getElementById('scan-status');
+        btn.disabled = true;
+        btn.textContent = 'Scanning.......';
+        status.textContent = 'Crawling target in progress.....';
+        status.style.color = "";
+        const target = document.getElementById('target-url').value.trim();
+        const max_pages = parseInt(document.getElementById('max-pages').value , 10);
+        const max_depth = parseInt(document.getElementById('max-depth').value, 10);
+        try {
+            const res = await fetch("/api/crawl", { method : 'POST', headers : {'Content-Type' : 'application/json', }, body: JSON.stringify({ target, max_pages, max_depth, }), });
+            if (res.ok) {
+                status.textContent = "Scan completed Successfully ....";
+                status.style.color = 'green';
+                await loadOverview();
+
+            }
+            else {
+                const err = await res.json();
+                status.textContent = err.error || 'Scan Failed....';
+                status.style.color = 'red';
+
+
+            }
+        } catch (networkError) {
+                status.textContent = networkError.message || 'Network error occured here';
+                status.style.color = 'red';
+            } 
+        finally {
+                btn.disabled = false;
+                btn.textContent = 'Launch Scan';
+            }
+        }); 
     });
-
-
