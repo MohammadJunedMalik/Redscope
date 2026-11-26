@@ -1,76 +1,361 @@
-
 <!doctype html>
-<html lang = "en">
-    <head>
-        <meta charset="UTF-8">
-        <title>Redscope :-: an attack surface intelligence </title>
-        <style>
-            body { background-color : #0d1117; color : #c9d1d9; font-family : ui-monospace, SFMono-Regular, Menlo, Monaco, consolas, monospace;  line-height : 1.6; margin : 0 ;}
-            .container { max-width : 1100px; margin : 0 auto ; padding : 0 20px; }
-            .card { background-color : #161b22 ; border : 1px solid #30363d ; border-radius : 8px; padding : 20px; }
-            .stat-grid { display : grid; grid-template-columns : repeat(3, 1fr); gap : 20px ; margin-bottom : 24px; }
-            .stat-label { color : #94a3b8; font-size : 0.875rem ; margin : 0 0 8px 0 ; }
-            .stat-value { font-size : 1.75rem ; font-weight : 700 ; margin : 0 ;}
-            @media (max-width : 768px) { .state-grid {grid-template-columns : 1fr ; }}
-            .site-header {padding : 32px 0 24px 0 ; border-bottom : 1px solid #334155 ; margin-bottom : 24px ; }
-            .site-title {color : #ef4444 ; font-size : 1.85rem ; font-weight : 800 ; letter-spacing : -0.02em ; margin : 0 0 4px 0 ; }
-            .site-subtitle { color : #94a3b8 ; font-size : 0.95rem ; margin : 0 ; }
-            .stats-grid { display : grid ; grid-template-columns : repeat(3, 1fr) ; gap : 20px ; margin-bottom : 24px ; }
-            .stat-label {color : #94a3b8; font-size : 0.85rem ; text-transform : uppercase ; letter-spacing : 0.05em; margin : 0 0 8px 0; }
-            .stat-value { color : #f8fafc ; font-size : 2rem ; font-weight : 700 ; font-variant-numeric : tabular-nums; margin : 0 ;}
-            @media (max-width : 768px) { .stats-grid {grid-template-columns : 1fr ; }}
-        
-        </style>
-    </head>
-    <body>
-        <div class = "container"> 
-        <header class = "site-header">
-            <h1 class = "site-title">RedScope</h1>
-            <p class = "site-subtitle"> Evidence-Driven Attack Surface Mapper </p>
-        </header>
-        <div class = "stats-grid"> 
-            <div class = "card">
-                <div  class = "stat-label"> Total Projects </div>
-                <div class = "stat-value" id = "total-projects">0</div>
-            </div>
-            <div class = "card">
-                <div class = "stat-label"> total scans </div>
-                <div class = "stat-value" id = "total-scans">0</div>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedScope - An Attack Surface Intelligence</title>
 
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .site-header {
+            padding: 32px 0 24px;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 24px;
+        }
+
+        .site-title {
+            color: #ef4444;
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0 0 4px;
+        }
+
+        .site-subtitle {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 0 0 8px;
+        }
+
+        .stat-value {
+            color: #f8fafc;
+            font-size: 2rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #30363d;
+            overflow-wrap: anywhere;
+        }
+
+        th {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        input,
+        select {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        select {
+            min-width: 0;
+            width: 100%;
+        }
+
+        button {
+            background-color: #ef4444;
+            color: #fff;
+            border: 0;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .comparison-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 16px;
+            align-items: end;
+            margin-bottom: 20px;
+        }
+
+        .comparison-controls label {
+            display: block;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+
+        .comparison-controls button {
+            height: 40px;
+        }
+
+        #compare-summary {
+            color: #94a3b8;
+            margin-bottom: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        #compare-table-body td {
+            color: #c9d1d9;
+        }
+
+        #compare-table-body tr:hover {
+            background-color: #1c2128;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <header class="site-header">
+            <h1 class="site-title">RedScope</h1>
+            <p class="site-subtitle">
+                Evidence-Driven Attack Surface Mapper
+            </p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="card">
+                <div class="stat-label">Total Projects</div>
+                <div class="stat-value" id="total-projects">0</div>
             </div>
-            <div class = "card"> 
-                <div class = "stat-label"> Total Resources </div>
-                <div class = "stat-value" id = "total-resources">0</div>
+
+            <div class="card">
+                <div class="stat-label">Total Scans</div>
+                <div class="stat-value" id="total-scans">0</div>
             </div>
+
+            <div class="card">
+                <div class="stat-label">Total Resources</div>
+                <div class="stat-value" id="total-resources">0</div>
             </div>
-            <div class = "card" style = "margin-top : 24px;"> 
-             <h2 style="margin-top: 0; color: #f8fafc; font-size: 1.25rem;">Recent Scans</h2>
-             <table style = "width: 100%; border-collapse: collapse;">
-                <thead><tr>
-                    <th>Scan ID</th>
-                    <th>Target Origin</th>
-                    <th>Started At</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody id="recent-scans-body"></tbody>
+        </div>
+
+        <div class="card" style="margin-top: 24px;">
+            <h2 style="margin-top: 0; color: #f8fafc; font-size: 1.25rem;">
+                Recent Scans
+            </h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scan ID</th>
+                        <th>Target Origin</th>
+                        <th>Started At</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recent-scans-body"></tbody>
             </table>
         </div>
-            <div class = "card" style = "margin-top: 24px;">
-                <h2>Start New Scan </h2>
-                    <form id = "new-scan-form"> <label style="display: block; margin-bottom: 6px; color: #74a3b8; font-size: 0.85rem;"></label> <input type = "url" id = "target-url" placeholder = "http://127.0.0.1:8000" required style = "width: 100%; padding: 8px; background: #0d1117; border: 1px solid #30363d; color: #fff; border-radius: 4px; box-sizing: border-box; margin-bottom: 12px;"> <div style= "display: flex; gap: 16px; margin-bottom: 16px;">
-                    <input type = "number" id = "max-pages" value="10" min = "1" max = "50" > 
-                <input type = "number" id = "max-depth" value = "2" min = "1" max = "5" >  </div>
-            <button type = "submit" id = "start-scan-btn" style = "background: #ef4444; color: #fff; border: 0; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer;">Launch Scan</button></form>
-            <p id = "scan-status" style = "margin-top: 12px; font-size: 0.9rem"></p>
+
+        <div class="card" style="margin-top: 24px;">
+            <h2>Start New Scan</h2>
+
+            <form id="new-scan-form">
+                <label
+                    for="target-url"
+                    style="display: block; margin-bottom: 6px; color: #94a3b8; font-size: 0.85rem;"
+                >
+                    Target URL
+                </label>
+
+                <input
+                    type="url"
+                    id="target-url"
+                    placeholder="http://127.0.0.1:8000"
+                    required
+                    style="width: 100%; margin-bottom: 12px;"
+                >
+
+                <div style="display: flex; gap: 16px; margin-bottom: 16px;">
+                    <input
+                        type="number"
+                        id="max-pages"
+                        value="10"
+                        min="1"
+                        max="50"
+                    >
+
+                    <input
+                        type="number"
+                        id="max-depth"
+                        value="2"
+                        min="1"
+                        max="5"
+                    >
                 </div>
+
+                <button type="submit" id="start-scan-btn">
+                    Launch Scan
+                </button>
+            </form>
+
+            <p id="scan-status" style="margin-top: 12px; font-size: 0.9rem;"></p>
+        </div>
+
+        <div
+            class="card"
+            id="inventory-card"
+            style="margin-top: 24px; display: none;"
+        >
+            <h2>Discovered Resources Inventory</h2>
+
+            <p
+                id="inventory-scan-info"
+                style="color: #94a3b8; font-size: 0.85rem; margin-top: -8px; margin-bottom: 16px;"
+            ></p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resource URL / Path</th>
+                        <th>Type</th>
+                        <th>Observed Status</th>
+                        <th>First Seen</th>
+                    </tr>
+                </thead>
+
+                <tbody id="inventory-table-body"></tbody>
+            </table>
+        </div>
+
+        <div
+            class="card"
+            id="graph-card"
+            style="margin-top: 24px; display: none;"
+        >
+            <h2>Attack Surface Graph</h2>
+
+            <p id="graph-info"></p>
+
+            <svg
+                viewBox="0 0 800 420"
+                id="attack-graph-svg"
+                style="width: 100%; height: auto;"
+            ></svg>
+
+            <p id="graph-node-details"></p>
+        </div>
+
+        <div
+            class="card"
+            id="compare-card"
+            style="margin-top: 24px;"
+        >
+            <h2>Scan Comparison</h2>
+
+            <div class="comparison-controls">
+                <div>
+                    <label for="baseline-scan-select">
+                        Baseline Scan
+                    </label>
+
+                    <select id="baseline-scan-select"></select>
                 </div>
-            
-    
-    <script src = "{{url_for('static', filename='js/app.js')}}"></script>
-    </body>
+
+                <div>
+                    <label for="current-scan-select">
+                        Current Scan
+                    </label>
+
+                    <select id="current-scan-select"></select>
+                </div>
+
+                <button id="compare-scans-btn" type="button">
+                    Compare Scans
+                </button>
+            </div>
+
+            <p id="compare-summary">
+                Select two scans to compare.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resource URL</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Old Status</th>
+                        <th>New Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="compare-table-body"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
 </html>
-
-
-
-

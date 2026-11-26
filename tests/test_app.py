@@ -17,7 +17,7 @@ def client(tmp_path, monkeypatch):
 def test_index(client):
     res = client.get('/')
     assert res.status_code == 200
-    assert b"Redscope" in res.data 
+    assert b"RedScope" in res.data 
 
 def test_overview(client):
     res = client.get('/api/overview')
