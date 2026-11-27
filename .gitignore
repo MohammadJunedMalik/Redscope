@@ -14,7 +14,6 @@ reports/
 __pycache__/
 *.py[cod]
 *$py.class
-.pytest_class
 .pytest_cache/
 .coverage
 venv/
