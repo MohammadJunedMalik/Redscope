@@ -2,6 +2,9 @@ hii everyone u already know my name as u already readed the github profile so he
 
 RedScope :-: Evidence Driven Attack Surface Intelligence :- it explains that from a web crawler where that only dumps a group urls and forgets them, this RedScope project tracks how each resource was found , maps the relationship in a graph and compares scan snapshots over time to spot changes 
 
+Live Interactive Demo (GitHub Pages): https://mohammadjunedmalik.github.io/Redscope/
+(The live link hosts a static interactive dashboard demo from `docs/` with preloaded sample scan snapshots, SVG attack surface graph inspection, and scan diffing. Run `python3 app.py` locally for live HTTP crawling and SQLite persistence.)
+
 "What i have built till now"
 -Strict same-origin scope & url normalization
 -bounded BFS web crawler configured with max pages and depth
